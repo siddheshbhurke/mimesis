@@ -37,6 +37,7 @@ encoder = VGGEncoder('vgg_normalised.pth').to(device)
 decoder = Decoder().to(device)
 decoder.load_state_dict(torch.load(r'C:\Users\Siddhesh\Desktop\nst-final\NST_Code\experiment\final_exp\decoder_final.pth', map_location=device))
 
+
 encoder.eval()
 decoder.eval()
 
