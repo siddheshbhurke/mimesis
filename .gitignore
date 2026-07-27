@@ -1,0 +1,92 @@
+# ============================================
+# Python
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ============================================
+# Virtual Environments
+# ============================================
+.venv/
+venv/
+env/
+
+# ============================================
+# IDE
+# ============================================
+.vscode/
+.idea/
+
+# ============================================
+# OS Files
+# ============================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================================
+# Logs
+# ============================================
+logs/
+runs/
+events.out.tfevents*
+
+# ============================================
+# Generated Outputs
+# ============================================
+outputs/
+results/
+generated/
+stylized/
+temp/
+
+# Generated images
+*.jpg
+*.jpeg
+*.png
+
+# Keep sample/demo images
+!sample_images/
+!sample_images/**
+!screenshots/
+!screenshots/**
+
+# ============================================
+# Datasets
+# ============================================
+content/
+style/
+datasets/
+train2017/
+test2017/
+val2017/
+PainterByNumbers/
+wikiart/
+COCO/
+
+# ============================================
+# PyTorch Checkpoints
+# Ignore all checkpoints...
+# ============================================
+*.pth
+*.pt
+
+# ...except the ones you want to keep
+!checkpoints/
+!checkpoints/checkpoint_latest.pth
+!checkpoints/decoder_final.pth
+!checkpoints/vgg_normalised.pth
+
+# If your checkpoints are stored elsewhere,
+# comment the above and uncomment the lines below.
+# !checkpoint_latest.pth
+# !decoder_final.pth
+# !vgg_normalised.pth
+
+# ============================================
+# Misc
+# ============================================
+*.log
+*.tmp
+*.bak
