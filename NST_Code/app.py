@@ -14,10 +14,14 @@ import io
 from NST_Code.utils.models import VGGEncoder, Decoder
 from NST_Code.utils.utils import adaptive_instance_normalization, calc_mean_std
 
-
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'supersecretkey'
-app.config['UPLOAD_FOLDER'] = 'static/uploads'
+app.config['UPLOAD_FOLDER'] = os.path.join(
+    BASE_DIR,
+    "static",
+    "uploads"
+)
 app.config['ALLOWED_EXTENSIONS'] = {'png', 'jpg', 'jpeg'}
 Bootstrap(app)
 
@@ -33,13 +37,43 @@ class UploadForm(FlaskForm):
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-encoder = VGGEncoder('vgg_normalised.pth').to(device)
-decoder = Decoder().to(device)
-decoder.load_state_dict(torch.load(r'NST_Code\experiment\final_exp\decoder_final.pth', map_location=device))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+vgg_path = os.path.join(
+    BASE_DIR,
+    "vgg_normalised.pth"
+)
+
+decoder_path = os.path.join(
+    BASE_DIR,
+    "experiment",
+    "final_exp",
+    "decoder_final.pth"
+)
+encoder = None
+decoder = None
 
 
-encoder.eval()
-decoder.eval()
+def load_models():
+    global encoder, decoder
+
+    if encoder is None:
+        encoder = VGGEncoder(vgg_path).to(device)
+
+        decoder = Decoder().to(device)
+
+        decoder.load_state_dict(
+            torch.load(
+                decoder_path,
+                map_location=device
+            )
+        )
+
+        encoder.eval()
+        decoder.eval()
+
+    return encoder, decoder
+
 
 def allowed_file(filename):
     return '.' in filename and \
@@ -114,7 +148,16 @@ def index():
                 style_image = Image.open(style_path).convert('RGB')
 
                 alpha = float(form.alpha.data)
-                stylized_image = style_transfer(content_image, style_image, encoder, decoder, alpha, device)
+                encoder, decoder = load_models()
+
+                stylized_image = style_transfer(
+                    content_image,
+                    style_image,
+                    encoder,
+                    decoder,
+                    alpha,
+                    device
+                )
 
                 result_filename = 'stylized_' + content_filename
                 result_path = os.path.join(app.config['UPLOAD_FOLDER'], result_filename)
