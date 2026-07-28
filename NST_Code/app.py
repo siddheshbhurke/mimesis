@@ -11,8 +11,8 @@ from torchvision import transforms
 import io
 
 # Import your existing AdaIN code
-from utils.models import VGGEncoder, Decoder
-from utils.utils import adaptive_instance_normalization, calc_mean_std
+from NST_Code.utils.models import VGGEncoder, Decoder
+from NST_Code.utils.utils import adaptive_instance_normalization, calc_mean_std
 
 
 app = Flask(__name__)
@@ -35,7 +35,7 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 encoder = VGGEncoder('vgg_normalised.pth').to(device)
 decoder = Decoder().to(device)
-decoder.load_state_dict(torch.load(r'experiment\final_exp\decoder_final.pth', map_location=device))
+decoder.load_state_dict(torch.load(r'NST_Code\experiment\final_exp\decoder_final.pth', map_location=device))
 
 
 encoder.eval()
