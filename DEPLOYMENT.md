@@ -35,7 +35,7 @@ gcloud run deploy mimesis \
   --cpu 2 \
   --timeout 300 \
   --concurrency 1 \
-  --max-instances 1 \
+  --max 1 \
   --min 0
 ```
 
